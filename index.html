@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>اختبار نافس – نموذج 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#0b2d5c;--blue2:#0f3b78;--gold:#d6b25e;--bg:#f4f7fc;--card:#fff;--muted:#6b7a90}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Tajawal",Arial,sans-serif;background:var(--bg);color:var(--blue)}
+    header{background:#fff;border-bottom:1px solid rgba(0,0,0,.08);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    h1{margin:0;font-size:18px;font-weight:1000}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(214,178,94,.55);background:rgba(214,178,94,.12);color:var(--blue);font-weight:1000;text-decoration:none;cursor:pointer}
+    .wrap{max-width:980px;margin:auto;padding:16px}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;background:rgba(15,59,120,.06);border:1px solid rgba(15,59,120,.12);color:var(--blue);font-weight:1000;margin:0 0 10px 10px}
+    .card{background:var(--card);border:1px solid rgba(11,45,92,.10);border-radius:16px;padding:14px;margin-top:12px}
+    .opts{margin-top:10px;display:grid;gap:10px}
+    .opt{
+      display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;
+      padding:12px 14px;border:1px solid rgba(11,45,92,.15);border-radius:14px;cursor:pointer;background:#fff;
+      user-select:none;-webkit-user-select:none;touch-action:manipulation;
+    }
+    .opt input{margin-top:4px;transform:scale(1.2)}
+    .opt span{min-width:0;line-height:1.9;font-weight:800;color:#22324a;white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+    .opt.selected{background:rgba(214,178,94,.18);border-color:rgba(214,178,94,.55)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .result{display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);font-weight:1000}
+    .danger{background:rgba(220,38,38,.10)!important;border-color:rgba(220,38,38,.22)!important}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>اختبار نافس – نموذج 2</h1>
+  <a class="btn" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
+</header>
+
+<main class="wrap">
+  <div class="badge" id="who">👤 الطالب: —</div>
+  <div class="badge" id="cls">🏫 الشعبة: —</div>
+
+  <section class="card">
+    <strong>النص القرائي:</strong>
+    <div style="margin-top:10px;line-height:2;font-weight:800;color:#22324a">
+      القراءة غذاء العقل، فهي توسّع مدارك الإنسان، وتزيد معرفته، وتمكّنه من التفكير السليم.
+      والطالب الذي يداوم على القراءة يكتسب مهارات لغوية أفضل، ويصبح أكثر قدرة على التعبير
+      والفهم والتحليل.
+    </div>
+    <div style="margin-top:10px;color:var(--muted);font-weight:900">اقرأ النص ثم أجب عن الأسئلة.</div>
+  </section>
+
+  <div id="questions"></div>
+
+  <div class="actions">
+    <button class="btn" id="submit" style="background:linear-gradient(135deg,var(--blue2),var(--blue));border:0;color:#fff">إرسال وتصحيح</button>
+    <button class="btn" id="reset" type="button">إعادة المحاولة</button>
+  </div>
+
+  <div class="result" id="resultBox"></div>
+</main>
+
+<script>
+  // بيانات الطالب من الرابط أو localStorage
+  const params = new URLSearchParams(location.search);
+  const nameFromUrl = params.get("name");
+  const clsFromUrl  = params.get("cls");
+  const saved = JSON.parse(localStorage.getItem("studentData") || "null");
+
+  const name = nameFromUrl || (saved && saved.name) || "—";
+  const cls  = clsFromUrl  || (saved && saved.classroom) || "—";
+
+  document.getElementById("who").textContent = "👤 الطالب: " + name;
+  document.getElementById("cls").textContent = "🏫 الشعبة: " + cls;
+
+  const EXAM = [
+    { id: 1, skill:"فكرة رئيسة", q:"ما الفكرة الرئيسة للنص؟", choices:["القراءة مضيعة للوقت","أهمية القراءة للإنسان","أنواع الكتب","طرق الكتابة"], ans:1 },
+    { id: 2, skill:"تفاصيل", q:"ماذا تكسب القراءة الطالب؟", choices:["التعب","قلة الفهم","مهارات لغوية أفضل","إهمال الدراسة"], ans:2 },
+    { id: 3, skill:"استنتاج", q:"يدل النص على أن القارئ يصبح:", choices:["أضعف في التعبير","أكثر قدرة على الفهم والتحليل","أقل معرفة","غير مهتم"], ans:1 },
+    { id: 4, skill:"مفردات", q:"معنى كلمة (مدارك) أقرب إلى:", choices:["قدرات العقل والفهم","الطعام","الألعاب","الراحة"], ans:0 },
+    { id: 5, skill:"عنوان", q:"أفضل عنوان للنص هو:", choices:["فوائد القراءة","رحلة مدرسية","ألعاب مفيدة","وقت الفراغ"], ans:0 },
+  ];
+
+  const wrap = document.getElementById("questions");
+  wrap.innerHTML = EXAM.map(item=>{
+    const opts = item.choices.map((c, idx)=>`
+      <label class="opt">
+        <input type="radio" name="q${item.id}" value="${idx}">
+        <span>${c}</span>
+      </label>
+    `).join("");
+
+    return `
+      <section class="card q" data-id="${item.id}" data-ans="${item.ans}">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <strong>س${item.id}: ${item.q}</strong>
+          <span style="color:var(--muted);font-weight:900">المهارة: ${item.skill}</span>
+        </div>
+        <div class="opts">${opts}</div>
+      </section>
+    `;
+  }).join("");
+
+  wrap.addEventListener("change",(e)=>{
+    if(e.target && e.target.matches('input[type="radio"]')){
+      const q = e.target.closest(".q");
+      q.querySelectorAll(".opt").forEach(l=>l.classList.remove("selected"));
+      e.target.closest(".opt").classList.add("selected");
+    }
+  });
+
+  const resultBox = document.getElementById("resultBox");
+
+  document.getElementById("submit").addEventListener("click", ()=>{
+    const qs = Array.from(document.querySelectorAll(".q[data-id]"));
+    let score = 0, total = qs.length;
+
+    qs.forEach(q=>{
+      q.style.outline="none";
+      const id=q.dataset.id, ans=q.dataset.ans;
+      const chosen=(document.querySelector(`input[name="q${id}"]:checked`)||{}).value;
+      if(String(chosen)===String(ans)) score++;
+      else q.style.outline="3px solid rgba(220,38,38,.35)";
+    });
+
+    const percent=Math.round((score/total)*100);
+    resultBox.style.display="block";
+    resultBox.classList.toggle("danger", percent < 60);
+    resultBox.textContent = `✅ نتيجتك: ${score} من ${total} (${percent}٪)`;
+    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+  });
+
+  document.getElementById("reset").addEventListener("click", ()=>{
+    document.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+    document.querySelectorAll(".opt.selected").forEach(l=>l.classList.remove("selected"));
+    document.querySelectorAll(".q").forEach(q=>q.style.outline="none");
+    resultBox.style.display="none";
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+</script>
+</body>
+</html>
