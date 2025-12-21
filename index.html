@@ -1,142 +1,437 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>اختبار نافس – نموذج 2</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--blue:#0b2d5c;--blue2:#0f3b78;--gold:#d6b25e;--bg:#f4f7fc;--card:#fff;--muted:#6b7a90}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:"Tajawal",Arial,sans-serif;background:var(--bg);color:var(--blue)}
-    header{background:#fff;border-bottom:1px solid rgba(0,0,0,.08);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-    h1{margin:0;font-size:18px;font-weight:1000}
-    .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(214,178,94,.55);background:rgba(214,178,94,.12);color:var(--blue);font-weight:1000;text-decoration:none;cursor:pointer}
-    .wrap{max-width:980px;margin:auto;padding:16px}
-    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;background:rgba(15,59,120,.06);border:1px solid rgba(15,59,120,.12);color:var(--blue);font-weight:1000;margin:0 0 10px 10px}
-    .card{background:var(--card);border:1px solid rgba(11,45,92,.10);border-radius:16px;padding:14px;margin-top:12px}
-    .opts{margin-top:10px;display:grid;gap:10px}
-    .opt{
-      display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;
-      padding:12px 14px;border:1px solid rgba(11,45,92,.15);border-radius:14px;cursor:pointer;background:#fff;
-      user-select:none;-webkit-user-select:none;touch-action:manipulation;
-    }
-    .opt input{margin-top:4px;transform:scale(1.2)}
-    .opt span{min-width:0;line-height:1.9;font-weight:800;color:#22324a;white-space:normal;word-break:keep-all;overflow-wrap:break-word}
-    .opt.selected{background:rgba(214,178,94,.18);border-color:rgba(214,178,94,.55)}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-    .result{display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);font-weight:1000}
-    .danger{background:rgba(220,38,38,.10)!important;border-color:rgba(220,38,38,.22)!important}
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>اختبار 2 – اختبارات نافس للصف السادس</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 0;
+        }
+        .page {
+            max-width: 900px;
+            margin: 20px auto 40px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            padding: 24px 20px 28px;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        header .titles {
+            flex: 1;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: #0f172a;
+        }
+        header p {
+            margin: 2px 0 0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .logo {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 4px 0 14px;
+            padding: 6px 10px;
+            background: #eef2ff;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: #4f46e5;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #374151;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+        .back-link span {
+            font-size: 1.1rem;
+        }
+        .student-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        .student-info div {
+            padding: 6px 10px;
+            background: #f9fafb;
+            border-radius: 999px;
+        }
+        .skill-badge {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 6px 0 16px;
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+        .chip {
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #eef2ff;
+        }
+        .reading-box {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 14px 14px 12px;
+            margin-bottom: 16px;
+            border: 1px solid #e5e7eb;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #111827;
+        }
+        .reading-box h3 {
+            margin: 0 0 6px;
+            font-size: 0.95rem;
+            color: #0f172a;
+        }
+        .questions-title {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            color: #0f172a;
+        }
+        .question {
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            padding: 10px 10px 6px;
+            margin-bottom: 8px;
+            background: #ffffff;
+        }
+        .question h4 {
+            margin: 0 0 6px;
+            font-size: 0.9rem;
+            color: #111827;
+        }
+        .options label {
+            display: block;
+            font-size: 0.85rem;
+            color: #374151;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+        .options input {
+            margin-left: 4px;
+        }
+        .buttons {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #111827;
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+        .result-box {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            color: #065f46;
+            font-size: 0.9rem;
+            display: none;
+        }
+        footer {
+            margin-top: 22px;
+            padding-top: 12px;
+            border-top: 1px dashed #e5e7eb;
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-align: center;
+        }
+        footer strong {
+            color: #111827;
+        }
+        @media (max-width: 600px) {
+            .page {
+                margin: 12px;
+                padding: 18px 14px 22px;
+            }
+            header h1 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <h1>اختبار نافس – نموذج 2</h1>
-  <a class="btn" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
-</header>
+<div class="page">
+    <header>
+        <img src="https://i.postimg.cc/8kr7QHjG/O-U-O-U-U-O-U-U-3.png" class="logo" alt="شعار المدرسة">
+        <div class="titles">
+            <h1>اختبار 2 – مشروع نافس للصف السادس</h1>
+            <p>نص قرائي عن القراءة + أسئلة فهم قرائي ومهارات لغوية</p>
+        </div>
+        <img src="https://i.postimg.cc/Z5wPQcM3/IMG-0006.jpg" class="logo" alt="شعار نافس">
+    </header>
 
-<main class="wrap">
-  <div class="badge" id="who">👤 الطالب: —</div>
-  <div class="badge" id="cls">🏫 الشعبة: —</div>
+    <a href="https://aass-2008-wq.github.io/lughti-nafis/" class="back-link">
+        <span>↩</span> رجوع إلى منصة لغتي – مشروع نافس
+    </a>
 
-  <section class="card">
-    <strong>النص القرائي:</strong>
-    <div style="margin-top:10px;line-height:2;font-weight:800;color:#22324a">
-      القراءة غذاء العقل، فهي توسّع مدارك الإنسان، وتزيد معرفته، وتمكّنه من التفكير السليم.
-      والطالب الذي يداوم على القراءة يكتسب مهارات لغوية أفضل، ويصبح أكثر قدرة على التعبير
-      والفهم والتحليل.
+    <div class="badge">📘 نموذج 2 – اقرأ النص جيدًا عن «القراءة» ثم أجب عن الأسئلة</div>
+
+    <div class="student-info">
+        <div>الطالب: <span id="studentName">—</span></div>
+        <div>الفصل: <span id="studentClass">—</span></div>
     </div>
-    <div style="margin-top:10px;color:var(--muted);font-weight:900">اقرأ النص ثم أجب عن الأسئلة.</div>
-  </section>
 
-  <div id="questions"></div>
+    <div class="skill-badge">
+        المهارات المستهدفة:
+        <span class="chip">فكرة رئيسة</span>
+        <span class="chip">تفاصيل</span>
+        <span class="chip">مفردات</span>
+        <span class="chip">استنتاج</span>
+        <span class="chip">عنوان مناسب</span>
+    </div>
 
-  <div class="actions">
-    <button class="btn" id="submit" style="background:linear-gradient(135deg,var(--blue2),var(--blue));border:0;color:#fff">إرسال وتصحيح</button>
-    <button class="btn" id="reset" type="button">إعادة المحاولة</button>
-  </div>
+    <div class="reading-box">
+        <h3>النص القرائي:</h3>
+        <p>
+            القراءة غذاءُ العقل؛ فهي تُوسِّع مدارك الإنسان، وتزيدُ معرفتَه، وتمكِّنه من التفكير السليم.
+            والطالبُ الذي يداوم على القراءة يكتسب مهاراتٍ لغويةً أفضل، ويصبح أكثر قدرةً على التعبير
+            والفهم والتحليل. وكلما قرأ في مجالاتٍ متنوعة، ازدادت خبرتُه بالحياة، وانفتح أمامه أفقٌ واسع
+            من المعلومات والأفكار.
+        </p>
+    </div>
 
-  <div class="result" id="resultBox"></div>
-</main>
+    <p class="questions-title">أولًا: اختر الإجابة الصحيحة لكل سؤال من بين الخيارات الآتية:</p>
+
+    <div id="questions">
+
+        <!-- س1 -->
+        <div class="question">
+            <h4>1️⃣ ما الفكرة الرئيسة للنص؟</h4>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> القراءة مُضيعة للوقت.</label>
+                <label><input type="radio" name="q1" value="b" data-correct="true"> أهمية القراءة للإنسان وغذاؤها للعقل.</label>
+                <label><input type="radio" name="q1" value="c"> أنواع الكتب في المكتبة.</label>
+                <label><input type="radio" name="q1" value="d"> طرق الكتابة الصحيحة.</label>
+            </div>
+        </div>
+
+        <!-- س2 -->
+        <div class="question">
+            <h4>2️⃣ ماذا تكسب القراءةُ الطالبَ؟</h4>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> التعبَ والملل.</label>
+                <label><input type="radio" name="q2" value="b"> قِلّة الفهم وضعف التحصيل.</label>
+                <label><input type="radio" name="q2" value="c" data-correct="true"> مهاراتٍ لغويةً أفضل، وقدرةً على التعبير.</label>
+                <label><input type="radio" name="q2" value="d"> إهمالَ الدراسة والواجبات.</label>
+            </div>
+        </div>
+
+        <!-- س3 -->
+        <div class="question">
+            <h4>3️⃣ يدُلُّ النَّصُّ على أنَّ القارئ يصبح:</h4>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> أضعفَ في التعبير والفهم.</label>
+                <label><input type="radio" name="q3" value="b" data-correct="true"> أكثرَ قدرةً على الفهم والتحليل.</label>
+                <label><input type="radio" name="q3" value="c"> أقلَّ معرفةً بالحياة.</label>
+                <label><input type="radio" name="q3" value="d"> غيرَ مهتمٍّ بتطوير نفسه.</label>
+            </div>
+        </div>
+
+        <!-- س4 -->
+        <div class="question">
+            <h4>4️⃣ معنى كلمة <strong>«مدارك»</strong> في قوله: «تُوسِّع مدارك الإنسان» هو:</h4>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a" data-correct="true"> قدراتُ العقل والفهم.</label>
+                <label><input type="radio" name="q4" value="b"> الطعامُ والشراب.</label>
+                <label><input type="radio" name="q4" value="c"> الألعابُ المفيدة.</label>
+                <label><input type="radio" name="q4" value="d"> الراحةُ والنوم.</label>
+            </div>
+        </div>
+
+        <!-- س5 -->
+        <div class="question">
+            <h4>5️⃣ أفضلُ عنوانٍ للنص هو:</h4>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a" data-correct="true"> فوائدُ القراءةِ للطالب.</label>
+                <label><input type="radio" name="q5" value="b"> رحلةٌ مدرسيةٌ ممتعة.</label>
+                <label><input type="radio" name="q5" value="c"> ألعابٌ مفيدةٌ في الحديقة.</label>
+                <label><input type="radio" name="q5" value="d"> وقتُ الفراغِ والراحة.</label>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button class="btn btn-primary" type="button" onclick="gradeExam()">تصحيح الاختبار</button>
+        <button class="btn btn-secondary" type="button" onclick="sendScore()" id="sendBtn" disabled>إرسال النتيجة للمعلم</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+        نتيجة الطالب: <span id="resultText"></span>
+    </div>
+
+    <footer>
+        مدرسة الإمام الشوكاني الابتدائية بالمذنب<br />
+        <strong>برمجة وتنفيذ: الأستاذ مقرن المطيري</strong> – ©2026
+    </footer>
+</div>
 
 <script>
-  // بيانات الطالب من الرابط أو localStorage
-  const params = new URLSearchParams(location.search);
-  const nameFromUrl = params.get("name");
-  const clsFromUrl  = params.get("cls");
-  const saved = JSON.parse(localStorage.getItem("studentData") || "null");
+/* ------------------ عرض اسم الطالب والفصل من المنصة ------------------ */
+(function loadStudentInfo(){
+    let name = "";
+    let cls  = "";
 
-  const name = nameFromUrl || (saved && saved.name) || "—";
-  const cls  = clsFromUrl  || (saved && saved.classroom) || "—";
+    try {
+        const saved = JSON.parse(localStorage.getItem("studentData") || "null");
+        if (saved) {
+            name = saved.name || "";
+            cls  = saved.classroom || "";
+        }
+    } catch(e){}
 
-  document.getElementById("who").textContent = "👤 الطالب: " + name;
-  document.getElementById("cls").textContent = "🏫 الشعبة: " + cls;
+    if (!name) { name = localStorage.getItem("studentName") || ""; }
+    if (!cls)  { cls  = localStorage.getItem("studentClass") || ""; }
 
-  const EXAM = [
-    { id: 1, skill:"فكرة رئيسة", q:"ما الفكرة الرئيسة للنص؟", choices:["القراءة مضيعة للوقت","أهمية القراءة للإنسان","أنواع الكتب","طرق الكتابة"], ans:1 },
-    { id: 2, skill:"تفاصيل", q:"ماذا تكسب القراءة الطالب؟", choices:["التعب","قلة الفهم","مهارات لغوية أفضل","إهمال الدراسة"], ans:2 },
-    { id: 3, skill:"استنتاج", q:"يدل النص على أن القارئ يصبح:", choices:["أضعف في التعبير","أكثر قدرة على الفهم والتحليل","أقل معرفة","غير مهتم"], ans:1 },
-    { id: 4, skill:"مفردات", q:"معنى كلمة (مدارك) أقرب إلى:", choices:["قدرات العقل والفهم","الطعام","الألعاب","الراحة"], ans:0 },
-    { id: 5, skill:"عنوان", q:"أفضل عنوان للنص هو:", choices:["فوائد القراءة","رحلة مدرسية","ألعاب مفيدة","وقت الفراغ"], ans:0 },
-  ];
+    document.getElementById("studentName").textContent  = name || "—";
+    document.getElementById("studentClass").textContent = cls  || "—";
+})();
 
-  const wrap = document.getElementById("questions");
-  wrap.innerHTML = EXAM.map(item=>{
-    const opts = item.choices.map((c, idx)=>`
-      <label class="opt">
-        <input type="radio" name="q${item.id}" value="${idx}">
-        <span>${c}</span>
-      </label>
-    `).join("");
+/* ------------------ تصحيح الاختبار ------------------ */
+let lastScore = null;  // درجة الطالب الأخيرة من 100
 
-    return `
-      <section class="card q" data-id="${item.id}" data-ans="${item.ans}">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <strong>س${item.id}: ${item.q}</strong>
-          <span style="color:var(--muted);font-weight:900">المهارة: ${item.skill}</span>
-        </div>
-        <div class="opts">${opts}</div>
-      </section>
-    `;
-  }).join("");
+function gradeExam() {
+    const questions = document.querySelectorAll(".question");
+    let correct = 0;
+    let total   = questions.length;
 
-  wrap.addEventListener("change",(e)=>{
-    if(e.target && e.target.matches('input[type="radio"]')){
-      const q = e.target.closest(".q");
-      q.querySelectorAll(".opt").forEach(l=>l.classList.remove("selected"));
-      e.target.closest(".opt").classList.add("selected");
-    }
-  });
+    questions.forEach(q => {
+        const selected = q.querySelector("input[type=radio]:checked");
+        const labels = q.querySelectorAll("label");
+        labels.forEach(l => { l.style.fontWeight = "normal"; });
 
-  const resultBox = document.getElementById("resultBox");
-
-  document.getElementById("submit").addEventListener("click", ()=>{
-    const qs = Array.from(document.querySelectorAll(".q[data-id]"));
-    let score = 0, total = qs.length;
-
-    qs.forEach(q=>{
-      q.style.outline="none";
-      const id=q.dataset.id, ans=q.dataset.ans;
-      const chosen=(document.querySelector(`input[name="q${id}"]:checked`)||{}).value;
-      if(String(chosen)===String(ans)) score++;
-      else q.style.outline="3px solid rgba(220,38,38,.35)";
+        if (selected) {
+            const label = selected.parentElement;
+            label.style.fontWeight = "bold";
+            if (selected.dataset.correct === "true") {
+                correct++;
+            }
+        }
     });
 
-    const percent=Math.round((score/total)*100);
-    resultBox.style.display="block";
-    resultBox.classList.toggle("danger", percent < 60);
-    resultBox.textContent = `✅ نتيجتك: ${score} من ${total} (${percent}٪)`;
-    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
-  });
+    const scorePercent = Math.round((correct / total) * 100);
+    lastScore = scorePercent;
 
-  document.getElementById("reset").addEventListener("click", ()=>{
-    document.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
-    document.querySelectorAll(".opt.selected").forEach(l=>l.classList.remove("selected"));
-    document.querySelectorAll(".q").forEach(q=>q.style.outline="none");
-    resultBox.style.display="none";
-    window.scrollTo({top:0,behavior:"smooth"});
-  });
+    const resultBox  = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    resultText.textContent = scorePercent + " من 100 (" + correct + " / " + total + " إجابات صحيحة)";
+    resultBox.style.display = "block";
+
+    const btn = document.getElementById("sendBtn");
+    if (btn.dataset.sent !== "true") {
+        btn.disabled = false;
+    }
+}
+
+/* ------------------ ربط Google Sheets عبر Apps Script ------------------ */
+
+// رابط تطبيق الويب في Google Apps Script (نفس رابط اختبار 1)
+const WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbyHVg4Ozz5mD24xw6M7BKh_lTMObtfstWSFIfn8vRLZDQRn2pLp64zKhqRNjsG3OEth/exec";
+
+// رقم الاختبار لهذا المستودع
+const examNumber = 2;
+
+function sendScore() {
+    if (lastScore === null) {
+        alert("رجاءً صحح الاختبار أولًا قبل إرسال النتيجة.");
+        return;
+    }
+
+    const nameEl  = document.getElementById("studentName");
+    const classEl = document.getElementById("studentClass");
+    let name = nameEl  ? nameEl.textContent.trim()  : "";
+    let cls  = classEl ? classEl.textContent.trim() : "";
+
+    if (!name || name === "—" || !cls || cls === "—") {
+        alert("⚠️ يرجى العودة للمنصة أولًا وتعبئة اسم الطالب والفصل ثم دخول الاختبار من المنصة.");
+        return;
+    }
+
+    const btn = document.getElementById("sendBtn");
+
+    if (btn.dataset.sent === "true") {
+        alert("✅ تم إرسال النتيجة مسبقًا، ولا حاجة للإرسال مرة أخرى.");
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "جاري إرسال النتيجة...";
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("classroom", cls);
+    formData.append("exam", String(examNumber));
+    formData.append("score", String(lastScore));
+
+    fetch(WEB_APP_URL, {
+        method: "POST",
+        body: formData,
+        mode: "no-cors"
+    }).catch(() => {
+        alert("❌ حدث خطأ أثناء إرسال النتيجة، حاول مرة أخرى.");
+        btn.textContent = "إرسال النتيجة للمعلم";
+        btn.disabled = false;
+        return;
+    });
+
+    setTimeout(() => {
+        alert("✅ تم إرسال النتيجة للمعلم وتسجيلها في الجدول.");
+        btn.textContent = "تم إرسال النتيجة ✅";
+        btn.dataset.sent = "true";
+        btn.disabled = true;
+    }, 500);
+}
 </script>
 </body>
 </html>
